@@ -9,6 +9,8 @@ const Appointment = sequelize.define(
     patientId: { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
     doctorId: { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
     shiftId: { type: DataTypes.BIGINT.UNSIGNED, allowNull: true },
+    // Hồ sơ người thân (nullable để không phá dữ liệu cũ)
+    profileId: { type: DataTypes.BIGINT.UNSIGNED, allowNull: true },
     appointmentDate: { type: DataTypes.DATEONLY, allowNull: false },
     startTime: { type: DataTypes.TIME, allowNull: false },
     endTime: { type: DataTypes.TIME, allowNull: false },

@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { Op } from 'sequelize'
-import { User, Doctor } from '../models/index.js'
+import { User, Doctor, PatientProfile } from '../models/index.js'
 
 const signToken = (user) =>
   jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
@@ -32,6 +32,16 @@ export const makeRegister = (fixedRole) => async (req, res) => {
   // Bác sĩ mới đăng ký: tạo sẵn hồ sơ trống, chờ admin duyệt
   if (role === 'doctor') {
     await Doctor.create({ userId: user.id })
+  }
+
+  // Bệnh nhân mới: tạo hồ sơ "bản thân" mặc định (Nhóm 3)
+  if (role === 'user') {
+    await PatientProfile.create({
+      userId: user.id,
+      fullName: user.fullName,
+      relationship: 'self',
+      isDefault: true,
+    })
   }
 
   res.status(201).json({

@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { body, param } from 'express-validator'
+import { body, param, query } from 'express-validator'
 import validate from '../middlewares/validate.js'
 import { authenticate, authorize } from '../middlewares/authMiddleware.js'
 import {
@@ -26,13 +26,22 @@ doctorShiftRouter.delete('/:id', [param('id').isInt({ min: 1 })], validate, canc
 export const adminShiftRouter = Router()
 adminShiftRouter.use(authenticate, authorize('admin'))
 
-adminShiftRouter.get('/', listShifts)
+adminShiftRouter.get(
+  '/',
+  [
+    query('status').optional().isIn(['pending', 'approved', 'rejected', 'cancelled']).withMessage('Trạng thái không hợp lệ'),
+    query('date').optional().isISO8601({ strict: true }).withMessage('Ngày không hợp lệ'),
+  ],
+  validate,
+  listShifts
+)
 adminShiftRouter.patch(
   '/review',
   [
     body('ids').isArray({ min: 1 }).withMessage('Chọn ít nhất một ca'),
     body('ids.*').isInt({ min: 1 }),
     body('status').isIn(['approved', 'rejected']).withMessage('Trạng thái không hợp lệ'),
+    body('reason').optional({ values: 'falsy' }).trim().isLength({ max: 255 }).withMessage('Lý do tối đa 255 ký tự'),
   ],
   validate,
   reviewShifts

@@ -5,7 +5,9 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test src/controllers/aiController.test.js src/controllers/aiAppointments.test.js src/controllers/aiEmergency.test.js",
+    "db:seed:demo": "node src/scripts/seedDemo.js"
   },
   "keywords": [],
   "author": "",
@@ -17,11 +19,14 @@
     "dayjs": "^1.11.23",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
     "express-validator": "^7.3.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "mysql2": "^3.24.6",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {

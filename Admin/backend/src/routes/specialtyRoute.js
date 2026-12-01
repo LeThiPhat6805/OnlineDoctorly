@@ -33,7 +33,8 @@ router.put(
   '/:id',
   [
     idRule,
-    body('name').optional().trim().notEmpty().withMessage('Tên không được để trống'),
+    body('name').optional().trim().notEmpty().withMessage('Tên không được để trống')
+      .isLength({ max: 100 }).withMessage('Tên tối đa 100 ký tự'),
     body('isActive').optional().isBoolean().withMessage('isActive phải là true/false'),
   ],
   validate,

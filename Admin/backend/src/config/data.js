@@ -1,5 +1,4 @@
 import dotenv from 'dotenv'
-import mysql from 'mysql2/promise'
 import { Sequelize } from 'sequelize'
 
 dotenv.config()
@@ -23,18 +22,6 @@ export const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
 
 export async function connectDB() {
   try {
-    // Tạo database nếu chưa có
-    const connection = await mysql.createConnection({
-      host: DB_HOST,
-      port: Number(DB_PORT),
-      user: DB_USER,
-      password: DB_PASSWORD,
-    })
-    await connection.query(
-      `CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    )
-    await connection.end()
-
     await sequelize.authenticate()
     console.log(`Đã kết nối database thành công: ${DB_HOST}:${DB_PORT}/${DB_NAME}`)
   } catch (error) {
